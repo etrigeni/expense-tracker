@@ -6,41 +6,41 @@
 
 :root {
   color-scheme: dark;
-  --canvas: 24 20 19;
-  --surface: 44 37 35;
-  --sunken: 33 28 26;
-  --line: 62 53 50;
-  --ink: 240 231 226;
-  --ink-2: 199 186 180;
-  --ink-3: 156 142 137;
-  --accent: 206 150 140;
-  --accent-soft: 64 45 41;
-  --accent-ink: 228 168 157;
-  --on-accent: 40 25 22;
-  --danger: 196 86 76;
-  --danger-soft: 72 36 33;
+  --canvas: 13 17 27;
+  --surface: 30 37 54;
+  --sunken: 21 27 40;
+  --line: 47 56 78;
+  --ink: 229 235 246;
+  --ink-2: 170 181 202;
+  --ink-3: 124 135 160;
+  --accent: 122 168 232;
+  --accent-soft: 30 45 72;
+  --accent-ink: 150 192 242;
+  --on-accent: 10 20 36;
+  --danger: 200 84 84;
+  --danger-soft: 70 32 40;
   --warn: 222 172 104;
-  --hero: 62 43 39;
-  --panel-from: #2b2422;
-  --panel-to: #251f1d;
-  --hero-from: #45302c;
-  --hero-to: #362522;
+  --hero: 30 42 68;
+  --panel-from: #1c2233;
+  --panel-to: #171c2b;
+  --hero-from: #1f2d4a;
+  --hero-to: #16203a;
 
   /* Category tints: dim backgrounds, light icons */
-  --tone-blush: 76 52 47;
-  --tone-blush-ink: 232 190 180;
-  --tone-oat: 72 60 45;
-  --tone-oat-ink: 226 204 172;
-  --tone-sage: 52 60 48;
-  --tone-sage-ink: 196 208 184;
-  --tone-mauve: 66 52 62;
-  --tone-mauve-ink: 220 196 212;
+  --tone-blush: 52 44 66;
+  --tone-blush-ink: 222 196 226;
+  --tone-oat: 40 52 72;
+  --tone-oat-ink: 190 206 230;
+  --tone-sage: 34 56 60;
+  --tone-sage-ink: 176 214 214;
+  --tone-mauve: 56 44 70;
+  --tone-mauve-ink: 214 196 232;
 
   /* Chart series: separated by lightness so they stay distinct for colour-blind readers */
-  --chart-income: #6a5249;
-  --chart-spent: #d6a096;
-  --chart-grid: #342c2a;
-  --chart-axis: #9c8e89;
+  --chart-income: #34415c;
+  --chart-spent: #7aa8e8;
+  --chart-grid: #232a3c;
+  --chart-axis: #7c87a0;
 }
 
 
