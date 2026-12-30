@@ -192,7 +192,7 @@ const TripDetail: React.FC = () => {
             <div className="mt-3 divide-y divide-line">
               {byDay.map((group) => (
                 <section key={group.date} aria-label={formatDayHeading(group.date)}>
-                  <div className="flex items-center justify-between bg-white/40 px-5 py-2 text-xs font-medium text-ink-3">
+                  <div className="flex items-center justify-between bg-surface/40 px-5 py-2 text-xs font-medium text-ink-3">
                     <span>{formatDayHeading(group.date)}</span>
                     <span className="num">{formatCurrency(group.total)}</span>
                   </div>
