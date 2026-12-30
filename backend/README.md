@@ -121,13 +121,7 @@ uv run ruff check .
 
 ## Deployment
 
-### Using Render
-
-1. Create a PostgreSQL database on Render
-2. Create a new Web Service
-3. Set build command: `uv sync && uv run alembic upgrade head`
-4. Set start command: `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variables from `.env.example`
+Deployed to Vercel, with Supabase Postgres: see Deployment in the root README.
 
 ## License
 

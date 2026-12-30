@@ -1,0 +1,27 @@
+# Vercel deploys the API on push; this applies the database migrations to Supabase.
+name: Migrate database
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/alembic/**"]
+  workflow_dispatch:
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Apply migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL repository secret is missing"
+            exit 1
+          fi
+          uv run --frozen alembic upgrade head
