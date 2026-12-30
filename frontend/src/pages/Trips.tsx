@@ -81,9 +81,9 @@ const Trips: React.FC = () => {
                 <li key={trip.id}>
                   <Link
                     to={`/trips/${trip.id}`}
-                    className="flex items-center gap-3 px-4 py-4 transition-colors hover:bg-white/40 sm:px-5"
+                    className="flex items-center gap-3 px-4 py-4 transition-colors hover:bg-surface/40 sm:px-5"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-[#dde3d5] text-[#6c7563]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-tone-sage text-tone-sage-ink">
                       <Plane className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1">

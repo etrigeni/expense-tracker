@@ -3,7 +3,7 @@
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
-  // Light only: `class` keeps dark: variants from switching on with the OS setting.
+  // Dark only: the tokens in src/index.css are the dark palette; `class` keeps dark: variants off.
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
@@ -33,6 +33,16 @@ export default {
         },
         warn: token('warn'),
         hero: token('hero'),
+        tone: {
+          blush: token('tone-blush'),
+          'blush-ink': token('tone-blush-ink'),
+          oat: token('tone-oat'),
+          'oat-ink': token('tone-oat-ink'),
+          sage: token('tone-sage'),
+          'sage-ink': token('tone-sage-ink'),
+          mauve: token('tone-mauve'),
+          'mauve-ink': token('tone-mauve-ink'),
+        },
       },
       borderRadius: {
         control: '10px',

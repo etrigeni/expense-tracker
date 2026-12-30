@@ -12,7 +12,7 @@ A full-stack web application for tracking expenses and monthly bills. Built with
 - **Trips** - Create a trip with dates; expenses dated during it are added to it automatically, with a total and breakdown per trip (they still count in the pay period too)
 - **Monthly bills** - Mark an expense as repeating every month; it counts in every month until stopped, with a checklist to tick off what you've paid
 - **Responsive Design** - Works beautifully on desktop, tablet, and mobile
-- **Light and dark mode** - Follows your system setting
+- **Dark theme** - Midnight blue throughout
 
 ## Tech Stack
 

@@ -88,7 +88,7 @@ const PaydayPrompt: React.FC<{
   return (
     <section className="rounded-panel border border-accent/40 bg-accent-soft p-4 sm:p-5" aria-label="Add salary">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-white/70 text-accent-ink">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-surface/70 text-accent-ink">
           <Banknote className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">

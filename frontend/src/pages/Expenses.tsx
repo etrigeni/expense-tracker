@@ -299,7 +299,7 @@ const Expenses: React.FC = () => {
             <div className="divide-y divide-line">
               {expensesByDay.map((group) => (
                 <section key={group.date} aria-label={formatDayHeading(group.date)}>
-                  <div className="flex items-center justify-between bg-white/40 px-5 py-2 text-xs font-medium text-ink-3">
+                  <div className="flex items-center justify-between bg-surface/40 px-5 py-2 text-xs font-medium text-ink-3">
                     <span>{formatDayHeading(group.date)}</span>
                     <span className="num">{formatCurrency(group.total)}</span>
                   </div>
@@ -314,7 +314,7 @@ const Expenses: React.FC = () => {
                           <p className="flex items-center gap-1.5 truncate text-xs text-ink-3">
                             {expense.description ? <span className="truncate">{expense.category}</span> : null}
                             {expense.trip_id && tripNames.get(expense.trip_id) ? (
-                              <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-[#dde3d5] px-1.5 py-0.5 text-[11px] font-medium text-[#5d6655]">
+                              <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-tone-sage px-1.5 py-0.5 text-[11px] font-medium text-tone-sage-ink">
                                 <Plane className="h-3 w-3 shrink-0" aria-hidden="true" />
                                 <span className="truncate">{tripNames.get(expense.trip_id)}</span>
                               </span>

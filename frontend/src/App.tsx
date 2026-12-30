@@ -29,7 +29,7 @@ function App() {
           position="bottom-center"
           toastOptions={{
             duration: 3000,
-            className: '!rounded-control !bg-ink !text-white !text-sm !shadow-lg',
+            className: '!rounded-control !border !border-line !bg-surface !text-ink !text-sm !shadow-lg',
           }}
         />
         <Routes>

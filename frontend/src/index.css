@@ -5,32 +5,42 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-  --canvas: 250 246 242;
-  --surface: 255 255 255;
-  --sunken: 246 239 234;
-  --line: 230 220 213;
-  --ink: 74 59 54;
-  --ink-2: 117 99 93;
-  --ink-3: 143 125 119;
-  --accent: 201 147 138;
-  --accent-soft: 248 236 232;
-  --accent-ink: 154 94 84;
-  --on-accent: 62 44 39;
-  --danger: 176 72 64;
-  --danger-soft: 249 230 227;
-  --warn: 176 126 60;
-  --hero: 243 225 218;
-  --panel-from: #f5f0ec;
-  --panel-to: #ede6e1;
-  --hero-from: #f6e6df;
-  --hero-to: #edd5cb;
+  color-scheme: dark;
+  --canvas: 13 17 27;
+  --surface: 30 37 54;
+  --sunken: 21 27 40;
+  --line: 47 56 78;
+  --ink: 229 235 246;
+  --ink-2: 170 181 202;
+  --ink-3: 124 135 160;
+  --accent: 122 168 232;
+  --accent-soft: 30 45 72;
+  --accent-ink: 150 192 242;
+  --on-accent: 10 20 36;
+  --danger: 200 84 84;
+  --danger-soft: 70 32 40;
+  --warn: 222 172 104;
+  --hero: 30 42 68;
+  --panel-from: #1c2233;
+  --panel-to: #171c2b;
+  --hero-from: #1f2d4a;
+  --hero-to: #16203a;
+
+  /* Category tints: dim backgrounds, light icons */
+  --tone-blush: 52 44 66;
+  --tone-blush-ink: 222 196 226;
+  --tone-oat: 40 52 72;
+  --tone-oat-ink: 190 206 230;
+  --tone-sage: 34 56 60;
+  --tone-sage-ink: 176 214 214;
+  --tone-mauve: 56 44 70;
+  --tone-mauve-ink: 214 196 232;
 
   /* Chart series: separated by lightness so they stay distinct for colour-blind readers */
-  --chart-income: #ead7cd;
-  --chart-spent: #b9837a;
-  --chart-grid: #f1e8e2;
-  --chart-axis: #8f7d77;
+  --chart-income: #34415c;
+  --chart-spent: #7aa8e8;
+  --chart-grid: #232a3c;
+  --chart-axis: #7c87a0;
 }
 
 

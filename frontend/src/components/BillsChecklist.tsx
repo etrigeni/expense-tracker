@@ -43,7 +43,7 @@ const BillsChecklist: React.FC<{
       </div>
 
       {sorted.length > 0 ? (
-        <div className="mx-5 mt-4 h-1.5 overflow-hidden rounded-full bg-white/70" aria-hidden="true">
+        <div className="mx-5 mt-4 h-1.5 overflow-hidden rounded-full bg-canvas/50" aria-hidden="true">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-300"
             style={{ width: `${(paidCount / sorted.length) * 100}%` }}
@@ -81,7 +81,7 @@ const BillsChecklist: React.FC<{
                     className={`flex h-6 w-6 items-center justify-center rounded-full border-2 transition-colors ${
                       bill.paid
                         ? 'border-accent bg-accent text-accent-on'
-                        : 'border-ink-3/40 bg-white group-hover/check:border-accent'
+                        : 'border-ink-3/40 bg-surface group-hover/check:border-accent'
                     }`}
                   >
                     {bill.paid ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}

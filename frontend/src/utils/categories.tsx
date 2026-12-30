@@ -26,12 +26,12 @@ import {
 } from 'lucide-react';
 import type { Category } from '@/types';
 
-// Four pale tints so categories are told apart gently; the icon and name carry identity.
+// Four soft tints so categories are told apart gently; the icon and name carry identity.
 const tones = {
-  blush: 'bg-[#f1dcd4] text-[#8a6a62]',
-  oat: 'bg-[#e8dbc9] text-[#86715a]',
-  sage: 'bg-[#dde3d5] text-[#6c7563]',
-  mauve: 'bg-[#e4d8e0] text-[#7d6676]',
+  blush: 'bg-tone-blush text-tone-blush-ink',
+  oat: 'bg-tone-oat text-tone-oat-ink',
+  sage: 'bg-tone-sage text-tone-sage-ink',
+  mauve: 'bg-tone-mauve text-tone-mauve-ink',
 };
 
 type Tone = keyof typeof tones;

@@ -233,7 +233,7 @@ const Dashboard: React.FC = () => {
           to={`/trips/${activeTrip.id}`}
           className="flex items-center gap-3 rounded-panel border border-line bg-panel px-4 py-3 transition-colors hover:border-accent"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-[#dde3d5] text-[#6c7563]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-tone-sage text-tone-sage-ink">
             <Plane className="h-4 w-4" />
           </span>
           <span className="min-w-0 flex-1 text-sm">
@@ -261,7 +261,7 @@ const Dashboard: React.FC = () => {
       <div className="space-y-3">
         <section className="relative overflow-hidden rounded-panel bg-hero bg-hero-gradient p-6 text-ink sm:p-8">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/50 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
             aria-hidden="true"
           />
           <div className="relative">
@@ -279,7 +279,7 @@ const Dashboard: React.FC = () => {
                 </p>
                 <div className="mt-6 max-w-md">
                   <div
-                    className="h-2 overflow-hidden rounded-full bg-white/70"
+                    className="h-2 overflow-hidden rounded-full bg-canvas/50"
                     role="meter"
                     aria-label="Share of income spent"
                     aria-valuemin={0}
@@ -342,7 +342,7 @@ const Dashboard: React.FC = () => {
                     key={category}
                     type="button"
                     onClick={() => openQuickAdd(category)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/70 px-3.5 text-sm font-medium text-ink transition-colors hover:bg-white"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface/70 px-3.5 text-sm font-medium text-ink transition-colors hover:bg-surface"
                   >
                     <Icon className="h-4 w-4" />
                     {category}
@@ -411,7 +411,7 @@ const Dashboard: React.FC = () => {
                   <li key={item.category}>
                     <Link
                       to={`/expenses?category=${encodeURIComponent(item.category)}`}
-                      className="-mx-2 flex items-center gap-3 rounded-control px-2 py-1 transition-colors hover:bg-white/50"
+                      className="-mx-2 flex items-center gap-3 rounded-control px-2 py-1 transition-colors hover:bg-surface/50"
                     >
                     <CategoryIcon name={item.category} size="sm" />
                     <div className="min-w-0 flex-1">
