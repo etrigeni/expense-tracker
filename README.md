@@ -244,7 +244,7 @@ npm run lint
 The API runs as a Vercel Function in its own Vercel project, so it answers in a second or two after being idle. The database is Supabase Postgres.
 1. Import the repo into Vercel as a second project, with Root Directory `backend` (FastAPI is detected from `app/main.py`)
 2. Add environment variables: `DATABASE_URL` (the Supabase pooler address, `postgresql+asyncpg://...`), `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES`, `REFRESH_TOKEN_EXPIRE_DAYS`, `FRONTEND_URL` (the frontend's address, for CORS), `ENVIRONMENT=production`
-3. `backend/vercel.json` runs the function in `arn1` (Stockholm), next to the Supabase project (`eu-north-1`); keep the two in the same region
+3. Project Settings → Functions → Function Region: `arn1` (Stockholm), next to the Supabase project (`eu-north-1`). Keep the two in the same region: in another region every query crosses the distance and a request takes seconds
 4. Migrations: the `Migrate database` GitHub Action applies them on every push to `main` that changes `backend/alembic/`, using the `DATABASE_URL` repository secret. Run it by hand from the Actions tab when needed
 
 ### Frontend (Vercel)
