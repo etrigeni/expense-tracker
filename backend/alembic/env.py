@@ -19,7 +19,8 @@ from app.models import User, Expense, Category, Income, Savings, RecurringPaymen
 config = context.config
 
 # Override the sqlalchemy.url with our settings
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# Alembic's config treats % as interpolation; URL-encoded passwords contain it.
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
