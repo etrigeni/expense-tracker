@@ -11,6 +11,11 @@ from app.config import settings
 pwd_context = CryptContext(schemes=["bcrypt_sha256", "bcrypt"], deprecated="auto")
 
 
+def normalize_username(username: str) -> str:
+    """Usernames match regardless of case and surrounding spaces (phone keyboards capitalise)."""
+    return username.strip().lower()
+
+
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a password against a hash"""
     return pwd_context.verify(plain_password, hashed_password)

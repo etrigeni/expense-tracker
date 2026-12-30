@@ -9,7 +9,7 @@ import { Button, Field, Input } from '@/components/ui';
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [formData, setFormData] = useState({ username: '', password: '' });
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -21,7 +21,7 @@ const Login: React.FC = () => {
       login();
       navigate('/dashboard');
     } catch (error: any) {
-      toast.error(error.response?.data?.detail || 'Could not log in. Check your email and password.');
+      toast.error(error.response?.data?.detail || 'Could not log in. Check your username and password.');
     } finally {
       setLoading(false);
     }
@@ -33,13 +33,16 @@ const Login: React.FC = () => {
       subtitle="See where your money went this month."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Field label="Email">
+        <Field label="Username">
           <Input
-            type="email"
+            type="text"
             required
-            autoComplete="email"
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            value={formData.username}
+            onChange={(e) => setFormData({ ...formData, username: e.target.value })}
           />
         </Field>
         <Field label="Password">

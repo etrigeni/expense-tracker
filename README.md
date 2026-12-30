@@ -163,9 +163,11 @@ Frontend will be running at `http://localhost:5173`
 ## Usage
 
 1. **Create your account** (sign-up is closed; this is a single-user app):
-   `cd backend && uv run python -m app.manage set-password you@example.com --name "Your Name"`.
-   Run the same command to set a new password if you forget it.
-   Once logged in, change it any time from the key icon in the top bar.
+   `cd backend && uv run python -m app.manage set-password <username> --name "Your Name"`.
+   Run the same command to set a new password if you forget it, and
+   `uv run python -m app.manage rename <current username> <new username>` to change the username.
+   Usernames ignore case and surrounding spaces. Once logged in, change the password any time from the key icon in the top bar.
+   Against the live database, set `DATABASE_URL` to the Supabase address first.
 2. **Log in** at `/login`
 3. **Overview** shows what is left in the current pay period. Each payday it asks for that month's salary, prefilled with the last one; other income goes in **Manage**.
    Periods follow the salary, paid on the last working day (Mon to Fri) of each month: a period runs from one payday to the day before the next and is named after the following month (paid Fri 30 Oct, "November" is 30 Oct to 29 Nov). Public holidays are not taken into account.
