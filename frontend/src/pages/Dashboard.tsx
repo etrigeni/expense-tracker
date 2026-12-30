@@ -258,7 +258,7 @@ const Dashboard: React.FC = () => {
         />
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
+      <div className="space-y-3">
         <section className="relative overflow-hidden rounded-panel bg-hero bg-hero-gradient p-6 text-ink sm:p-8">
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/50 blur-3xl"
@@ -296,6 +296,16 @@ const Dashboard: React.FC = () => {
                     <span className="num font-medium text-ink">{formatCurrency(income)}</span> spent (
                     {Math.round(spentRatio * 100)}%)
                   </p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3">
+                    <Change value={overview?.expenses_mom_percentage} noun="spent" />
+                    <button
+                      type="button"
+                      onClick={() => setIncomeOpen(true)}
+                      className="text-xs font-medium text-accent-ink hover:underline"
+                    >
+                      Manage income
+                    </button>
+                  </p>
                 </div>
               </>
             ) : (
@@ -303,6 +313,9 @@ const Dashboard: React.FC = () => {
                 <p className="text-sm font-medium text-ink-2">Spent in {monthName}</p>
                 <p className="mt-2 text-5xl font-semibold tracking-tight sm:text-7xl">
                   <Money amount={spent} fractionClassName="text-[0.4em] font-medium text-ink-3" />
+                </p>
+                <p className="mt-2">
+                  <Change value={overview?.expenses_mom_percentage} noun="spent" />
                 </p>
                 {salaryPromptShown ? null : (
                   <>
@@ -348,59 +361,32 @@ const Dashboard: React.FC = () => {
           </div>
         </section>
 
-        <Panel as="div" className="flex flex-col divide-y divide-line">
-          <div className="flex-1 p-5 sm:px-6">
-            <p className="text-sm text-ink-3">Spent</p>
-            <p className="mt-1 text-2xl font-semibold">
-              <Money amount={spent} fractionClassName="text-[0.6em] text-ink-3" />
-            </p>
-            <p className="mt-1">
-              <Change value={overview?.expenses_mom_percentage} noun="spent" />
-            </p>
-          </div>
-          <div className="flex-1 p-5 sm:px-6">
-            <p className="flex items-center justify-between text-sm text-ink-3">
-              Income
-              <button
-                type="button"
-                onClick={() => setIncomeOpen(true)}
-                className="-m-2 p-2 text-sm font-medium text-accent-ink hover:underline"
-              >
-                Manage
-              </button>
-            </p>
-            <p className="mt-1 text-2xl font-semibold">
-              <Money amount={income} fractionClassName="text-[0.6em] text-ink-3" />
-            </p>
-            <p className="mt-1">
-              <Change value={overview?.income_mom_percentage} noun="earned" />
-            </p>
-          </div>
-          <div className="flex-1 p-5 sm:px-6">
-            <label htmlFor="savings-input" className="text-sm text-ink-3">
-              Put aside in {monthName}
-            </label>
-            <form onSubmit={handleSaveSavings} className="mt-2 flex gap-2">
-              <Input
-                id="savings-input"
-                type="number"
-                inputMode="decimal"
-                min="0"
-                step="0.01"
-                placeholder="0.00"
-                value={savingsDraft}
-                onChange={(event) => setSavingsDraft(event.target.value)}
-                className="num"
-              />
-              <Button
-                type="submit"
-                variant="secondary"
-                disabled={savingSavings || (savingsDraft.trim() ? Number(savingsDraft) : null) === savedAmount}
-              >
-                Save
-              </Button>
-            </form>
-          </div>
+        <Panel as="div" className="flex items-center gap-3 px-5 py-4 sm:px-6">
+          <label htmlFor="savings-input" className="flex-1 text-sm text-ink-2">
+            Put aside in {monthName}
+          </label>
+          <form onSubmit={handleSaveSavings} className="flex gap-2">
+            <div className="w-28 sm:w-40">
+            <Input
+              id="savings-input"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              value={savingsDraft}
+              onChange={(event) => setSavingsDraft(event.target.value)}
+              className="num"
+            />
+            </div>
+            <Button
+              type="submit"
+              variant="secondary"
+              disabled={savingSavings || (savingsDraft.trim() ? Number(savingsDraft) : null) === savedAmount}
+            >
+              Save
+            </Button>
+          </form>
         </Panel>
       </div>
 
