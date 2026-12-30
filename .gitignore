@@ -1,2 +1,5 @@
 # Local secrets at the repo root, e.g. .env.render with the Render API key
 /.env*
+
+# Vercel CLI link to the API project
+.vercel
