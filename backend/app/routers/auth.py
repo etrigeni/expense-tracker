@@ -11,6 +11,7 @@ from app.schemas import (
 )
 from app.dependencies import get_current_user
 from app.auth import (
+    normalize_username,
     get_password_hash,
     verify_password,
     create_access_token,
@@ -24,14 +25,13 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/login", response_model=Token)
 async def login(login_data: LoginRequest, db: AsyncSession = Depends(get_db)):
     """Login and get JWT tokens"""
-    # Get user by email
-    result = await db.execute(select(User).where(User.email == login_data.email))
+    result = await db.execute(select(User).where(User.username == normalize_username(login_data.username)))
     user = result.scalar_one_or_none()
 
     if not user or not verify_password(login_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password",
+            detail="Incorrect username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
 

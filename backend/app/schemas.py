@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field, ConfigDict, model_validator
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 from typing import Optional
 from datetime import date, datetime
 from datetime import date as DateType  # a field named `date` shadows the type inside schema classes
@@ -219,7 +219,7 @@ class SavingsResponse(BaseModel):
 
 # Login Schema
 class LoginRequest(BaseModel):
-    email: EmailStr
+    username: str = Field(..., min_length=1, max_length=100)
     password: str = Field(..., min_length=8, max_length=72)
 
 
